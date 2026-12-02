@@ -21,6 +21,12 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v7
 
+    # Build the .pot file before zipping, so the regenerated file ships in the release ZIP too
+    - name: 🌍 Generate Pot File
+      uses: webdados/shared-actions/generate-pot-file@main
+      with:
+        pot-file: languages/${{ env.SLUG }}.pot
+
     # Create the zip file excluding files and directories listed in .distignore
     - name: 📦 Zip Release
       uses: webdados/shared-actions/create-release-zip@main
